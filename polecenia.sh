@@ -127,3 +127,30 @@ gcloud functions deploy fn-zad1 \
 
 gcloud functions describe fn-zad1 --gen2 --region=europe-central2 \
   --format="value(serviceConfig.uri)"
+
+##########################################
+# 8. Metki (labels) funkcji
+##########################################
+gcloud run services update fn-zad1 --region=europe-central2 \
+  --update-labels=projekt=lab1,student=[nazwisko],zadanie=zad1
+
+##########################################
+# 9. Usuniecie zasobow po zakonczeniu cwiczenia
+##########################################
+# Wariant A: wylaczenie calego projektu
+# Konsola: IAM i administracja -> Ustawienia -> Wylacz (Shut down)
+# gcloud projects delete [ID_PROJEKTU]
+
+# Wariant B: usuniecie zasobow pojedynczo
+gcloud functions delete fn-zad1 --gen2 --region=europe-central2
+gcloud compute instances delete vm-zad1 --zone=europe-central2-a
+gcloud compute snapshots delete snap-vm-zad1-1
+gcloud compute resource-policies delete sched-zad1 --region=europe-central2
+gcloud compute firewall-rules delete fw-ssh-zad1 fw-http-zad1
+gcloud compute networks subnets delete subnet-zad1 --region=europe-central2
+gcloud compute networks delete vpc-zad1
+
+# Weryfikacja
+gcloud compute instances list
+gcloud functions list
+gcloud compute snapshots list
