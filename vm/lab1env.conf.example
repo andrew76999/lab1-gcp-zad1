@@ -1,0 +1,6 @@
+# Wzor pliku /etc/apache2/conf-available/lab1env.conf
+# Prawdziwy plik ma uprawnienia 600 (dostep tylko dla root) i NIE jest w repozytorium.
+SetEnv DB_HOST localhost
+SetEnv DB_NAME lab1db
+SetEnv DB_USER lab1user
+SetEnv DB_PASS TWOJE_HASLO
